@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# files the agents create while you play with them
+memory.md
+notes.json
+playground/

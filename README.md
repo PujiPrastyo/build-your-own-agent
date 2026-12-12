@@ -1,0 +1,115 @@
+<div align="center">
+
+# Build Your Own Agent
+
+**Learn how AI coding agents really work by building one from scratch.**
+
+6 chapters · one small Python file each · no agent framework · every line explained
+
+[![tests](https://github.com/PujiPrastyo/build-your-own-agent/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+</div>
+
+---
+
+Coding agents feel like magic: they read your code, run your tests, fix the bug, and explain what they did.
+
+They aren't magic. **An agent is a loop:**
+
+```text
+        +---------------------------------------------+
+        v                                             |
+  [ messages ] --> model --> wants a tool? --yes--> run it, append result
+                                  |
+                                  no
+                                  v
+                              answer
+```
+
+That's it. Everything else (memory, RAG, MCP, permissions) is something you plug into that loop.
+This repo builds it step by step, so by the end you can read any agent's source code and know what's going on, or write your own.
+
+## The chapters
+
+| # | Chapter | You build | Lines | Key idea |
+|---|---------|-----------|------:|----------|
+| 1 | [The Loop](01-the-loop/) | A chatbot | ~70 | The API is stateless. The conversation is just a list you resend. |
+| 2 | [Tools](02-tools/) | An agent that can calculate, read files, tell time | ~160 | `stop_reason == "tool_use"` → run it → send the result back → loop. |
+| 3 | [A Coding Agent](03-coding-agent/) | A mini coding agent: list, read, write, edit, run | ~200 | Precise edits, sandboxed paths, and a human approves every change. |
+| 4 | [Memory](04-memory/) | An assistant that remembers you across sessions | ~145 | Short-term = the messages list. Long-term = a file the model writes to. |
+| 5 | [RAG](05-rag/) | Q&A over your own docs, with citations | ~170 | BM25 search from scratch. No vector DB needed to start. |
+| 6 | [MCP](06-mcp/) | An MCP server *and* client, no SDK | ~260 | Tools can live in other programs. MCP is JSON-RPC over stdin/stdout. |
+
+Each chapter is **one self-contained file** you can read top to bottom in ~10 minutes.
+Chapters repeat a little code on purpose: you can open any single file and understand it without jumping around.
+
+## Quickstart
+
+```bash
+git clone https://github.com/PujiPrastyo/build-your-own-agent
+cd build-your-own-agent
+pip install -r requirements.txt
+
+ant auth login          # or: export ANTHROPIC_API_KEY=...
+python 01-the-loop/agent.py
+```
+
+The examples use [Claude](https://platform.claude.com) through the official `anthropic` Python SDK. The SDK only sends the HTTP request. **The agent logic (the loop, the tools, memory, retrieval, MCP) is all written here, in plain Python.**
+
+No API key yet? You can still read every chapter and run the full test suite offline:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests replay scripted model responses, so they cost nothing. The MCP test even talks to a real MCP server.
+
+## Who this is for
+
+- Developers who use Claude Code, Cursor or Codex every day and want to know **what's actually happening**.
+- Anyone about to build an agent at work who wants to understand the moving parts before reaching for a framework.
+- Students. If you can read a `for` loop, you can follow this.
+
+## What you'll be able to explain after this
+
+- Why agents "forget", and the two kinds of memory that fix it
+- What a tool call actually is on the wire, and how parallel tool calls come back
+- Why good coding agents *edit* files instead of rewriting them
+- How permission prompts work, and where to put them
+- When RAG beats pasting everything into the prompt, and how ranking works
+- What MCP is under the marketing, and how to write a server in ~100 lines
+
+## Roadmap: help build the next chapters
+
+| Chapter | Status |
+|---|---|
+| 07: Skills (load `SKILL.md` instructions on demand) | 🔜 next |
+| 08: Subagents (an agent that delegates to agents) | 💡 planned |
+| 09: Context management (what to do when the conversation gets too long) | 💡 planned |
+| 10: Evals (how do you know your agent got better?) | 💡 planned |
+| 11: Sandboxing (run untrusted commands safely) | 💡 planned |
+| Ports: TypeScript · Go · Rust | 🙋 open for contributors |
+
+Want to write one? See [CONTRIBUTING.md](CONTRIBUTING.md). Chapters, ports, translations and fixes are all welcome.
+
+## FAQ
+
+**Why not LangChain / an agent framework?**
+Frameworks are great once you know what they do for you. This repo is the "knowing" part. After chapter 3 you'll recognize every framework's core.
+
+**Why not the SDK's built-in tool runner?**
+Same reason. The SDK can run the loop for you (`client.beta.messages.tool_runner`). Use it in production code once you've written the loop yourself here.
+
+**Is chapter 3 safe to run?**
+It asks before every write, edit and command, and refuses paths outside the folder you start it in. Still: run it in a scratch folder, not in your home directory.
+
+**How much does it cost to try?**
+A few chat turns per chapter. The tests are free.
+
+## License
+
+MIT. Use it, fork it, teach with it.
+
+If this helped you understand agents, a ⭐ helps others find it.
