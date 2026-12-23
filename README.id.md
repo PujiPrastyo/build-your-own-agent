@@ -1,6 +1,6 @@
 <div align="center">
 
-[English](README.md) · Bahasa Indonesia
+[English](README.md) · [简体中文](README.zh-CN.md) · Bahasa Indonesia
 
 # Build Your Own Agent
 
