@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover
 
 def message(content, stop_reason):
     return {"id": "msg_test", "type": "message", "role": "assistant",
-            "model": "claude-opus-5-5", "content": content,
+            "model": "claude-opus-5-6", "content": content,
             "stop_reason": stop_reason, "stop_sequence": None,
             "usage": {"input_tokens": 10, "output_tokens": 5}}
 

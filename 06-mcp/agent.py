@@ -21,7 +21,7 @@ import os
 import subprocess
 import sys
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 MAX_STEPS = 50
 PROTOCOL_VERSION = "2025-06-18"
 

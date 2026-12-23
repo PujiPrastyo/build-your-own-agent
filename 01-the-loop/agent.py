@@ -12,7 +12,7 @@ Run it:
     python 01-the-loop/agent.py
 """
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 
 def ask_claude(client, messages):

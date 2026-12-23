@@ -21,7 +21,7 @@ import operator
 import os
 from datetime import datetime
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 MAX_STEPS = 50  # safety net so a confused agent can't loop (and bill) forever
 
 

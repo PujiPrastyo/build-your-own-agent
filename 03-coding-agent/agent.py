@@ -19,7 +19,7 @@ import os
 import platform
 import subprocess
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 MAX_STEPS = 100
 ROOT = os.path.abspath(os.getcwd())
 

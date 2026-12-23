@@ -24,7 +24,7 @@ import re
 import sys
 from collections import Counter
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 MAX_STEPS = 50
 DEFAULT_CORPUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 

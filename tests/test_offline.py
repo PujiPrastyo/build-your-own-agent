@@ -66,7 +66,7 @@ class TestChapter1(unittest.TestCase):
         self.assertEqual(m.chat_turn(client, messages, "I'm Ana"), "Hi Ana!")
         self.assertEqual(m.chat_turn(client, messages, "Who am I?"), "Your name is Ana.")
         self.assertEqual(len(client.calls[1]["messages"]), 3)  # user, assistant, user
-        self.assertEqual(client.calls[0]["model"], "claude-opus-5-5")
+        self.assertEqual(client.calls[0]["model"], "claude-opus-5-6")
 
     def test_refusal(self):
         m = load("01-the-loop")

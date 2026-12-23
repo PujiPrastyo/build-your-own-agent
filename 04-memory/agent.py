@@ -19,7 +19,7 @@ Run it twice and see that it remembers:
 import json
 import os
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 MAX_STEPS = 50
 MEMORY_FILE = os.environ.get("AGENT_MEMORY_FILE", "memory.md")
 
