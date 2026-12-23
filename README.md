@@ -1,5 +1,7 @@
 <div align="center">
 
+English · [Bahasa Indonesia](README.id.md)
+
 # Build Your Own Agent
 
 **Learn how AI coding agents really work by building one from scratch.**
@@ -35,12 +37,12 @@ This repo builds it step by step, so by the end you can read any agent's source 
 
 | # | Chapter | You build | Lines | Key idea |
 |---|---------|-----------|------:|----------|
-| 1 | [The Loop](01-the-loop/) | A chatbot | ~70 | The API is stateless. The conversation is just a list you resend. |
-| 2 | [Tools](02-tools/) | An agent that can calculate, read files, tell time | ~160 | `stop_reason == "tool_use"` → run it → send the result back → loop. |
-| 3 | [A Coding Agent](03-coding-agent/) | A mini coding agent: list, read, write, edit, run | ~200 | Precise edits, sandboxed paths, and a human approves every change. |
-| 4 | [Memory](04-memory/) | An assistant that remembers you across sessions | ~145 | Short-term = the messages list. Long-term = a file the model writes to. |
-| 5 | [RAG](05-rag/) | Q&A over your own docs, with citations | ~170 | BM25 search from scratch. No vector DB needed to start. |
-| 6 | [MCP](06-mcp/) | An MCP server *and* client, no SDK | ~260 | Tools can live in other programs. MCP is JSON-RPC over stdin/stdout. |
+| 1 | [The Loop](01-the-loop/) | A chatbot | ~95 | The API is stateless. The conversation is just a list you resend. |
+| 2 | [Tools](02-tools/) | An agent that can calculate, read files, tell time | ~180 | `stop_reason == "tool_use"` → run it → send the result back → loop. |
+| 3 | [A Coding Agent](03-coding-agent/) | A mini coding agent: list, read, write, edit, run | ~220 | Precise edits, sandboxed paths, and a human approves every change. |
+| 4 | [Memory](04-memory/) | An assistant that remembers you across sessions | ~170 | Short-term = the messages list. Long-term = a file the model writes to. |
+| 5 | [RAG](05-rag/) | Q&A over your own docs, with citations | ~195 | BM25 search from scratch. No vector DB needed to start. |
+| 6 | [MCP](06-mcp/) | An MCP server *and* client, no SDK | ~285 | Tools can live in other programs. MCP is JSON-RPC over stdin/stdout. |
 
 Each chapter is **one self-contained file** you can read top to bottom in ~10 minutes.
 Chapters repeat a little code on purpose: you can open any single file and understand it without jumping around.
@@ -107,6 +109,9 @@ It asks before every write, edit and command, and refuses paths outside the fold
 
 **How much does it cost to try?**
 A few chat turns per chapter. The tests are free.
+
+**It says "Not signed in" or "No API credits left".**
+Run `ant auth login` (or set `ANTHROPIC_API_KEY`). API usage is billed to your Claude Console organization, separately from any claude.ai subscription, so it needs credits: [platform.claude.com/buy_credits](https://platform.claude.com/buy_credits).
 
 ## License
 

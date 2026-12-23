@@ -117,6 +117,21 @@ def run_agent(client, messages, mcp, tools, log=print):
     return "[stopped: reached MAX_STEPS]"
 
 
+def api_problem(error):
+    """Turn an API error into one line you can act on. None means: a real bug."""
+    text, status = str(error), getattr(error, "status_code", None)
+    kind = type(error).__name__
+    if status == 401 or kind == "CredentialsError" or "resolve authentication" in text:
+        return "Not signed in. Run `ant auth login` (or set ANTHROPIC_API_KEY), then retry."
+    if "credit balance" in text:
+        return "No API credits left. Add some at https://platform.claude.com/buy_credits"
+    if status == 429 or (status or 0) >= 500:
+        return "The API is busy or rate-limited. Wait a moment, then try again."
+    if kind in ("APIConnectionError", "APITimeoutError"):
+        return "Could not reach the API. Check your internet connection."
+    return text.splitlines()[0][:300] if status else None
+
+
 def main():
     import anthropic
 
@@ -138,8 +153,16 @@ def main():
             if user_text in ("exit", "quit"):
                 break
             if user_text:
-                messages.append({"role": "user", "content": user_text})
-                print(f"\nclaude> {run_agent(client, messages, mcp, tools)}\n")
+                start = len(messages)
+                try:
+                    messages.append({"role": "user", "content": user_text})
+                    print(f"\nclaude> {run_agent(client, messages, mcp, tools)}\n")
+                except Exception as error:
+                    problem = api_problem(error)
+                    if problem is None:
+                        raise  # a bug in our code: keep the full traceback
+                    del messages[start:]  # drop the failed turn so the history stays valid
+                    print(f"\n[!] {problem}\n")
     finally:
         mcp.close()
 

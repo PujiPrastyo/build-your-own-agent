@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Source of docs/social-preview.png (GitHub social preview, 1280x640).
+     Re-render: msedge --headless --screenshot=social-preview.png --window-size=1280,640 social-preview.html -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(240, 180, 41, 0.10), transparent 45%),
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 40px 40px,
+      #0d1117;
+    color: #e6edf3;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    box-sizing: border-box;
+    padding: 60px 72px 52px;
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    grid-template-rows: 1fr auto;
+    column-gap: 40px;
+  }
+  .label { font: 600 18px Consolas, monospace; letter-spacing: 3px; color: #f0b429; }
+  h1 { font-size: 80px; line-height: 1.0; margin: 18px 0 22px; font-weight: 700; letter-spacing: -1.5px; }
+  .tagline { font-size: 28px; line-height: 1.35; color: #b9c3cd; margin: 0 0 30px; max-width: 640px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; max-width: 660px; }
+  .chip {
+    font: 20px Consolas, monospace; color: #e6edf3;
+    border: 1px solid #30363d; background: #161b22; border-radius: 8px; padding: 8px 14px;
+  }
+  .chip b { color: #f0b429; font-weight: 400; margin-right: 8px; }
+  .code {
+    align-self: center;
+    background: #161b22; border: 1px solid #30363d; border-radius: 14px;
+    padding: 28px 30px; font: 20px/1.6 Consolas, monospace; white-space: pre; margin: 0; color: #c9d1d9;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  .code .title { color: #8b949e; font-size: 16px; margin-bottom: 14px; }
+  .k { color: #ff7b72; } .s { color: #a5d6ff; } .f { color: #d2a8ff; } .c { color: #8b949e; }
+  footer {
+    grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid #30363d; padding-top: 20px; margin-top: 28px; font-size: 22px; color: #8b949e;
+  }
+  footer .url { font-family: Consolas, monospace; color: #e6edf3; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="label">OPEN-SOURCE TUTORIAL</div>
+    <h1>Build Your<br>Own Agent</h1>
+    <p class="tagline">Learn how AI coding agents really work by building one from scratch.</p>
+    <div class="chips">
+      <span class="chip"><b>01</b>The Loop</span>
+      <span class="chip"><b>02</b>Tools</span>
+      <span class="chip"><b>03</b>Coding Agent</span>
+      <span class="chip"><b>04</b>Memory</span>
+      <span class="chip"><b>05</b>RAG</span>
+      <span class="chip"><b>06</b>MCP</span>
+    </div>
+  </main>
+  <pre class="code"><div class="title">an agent is a loop</div><span class="k">while</span> True:
+    reply = <span class="f">model</span>(messages)
+    <span class="k">if</span> reply.stop_reason != <span class="s">"tool_use"</span>:
+        <span class="k">return</span> reply.text
+    messages += <span class="f">run_tools</span>(reply)
+<span class="c"># everything else plugs in here</span></pre>
+  <footer>
+    <span>Python · one small file per chapter · no framework</span>
+    <span class="url">github.com/PujiPrastyo/build-your-own-agent</span>
+  </footer>
+</body>
+</html>

@@ -227,5 +227,36 @@ class TestChapter6(unittest.TestCase):
                 os.environ.pop("NOTES_FILE", None)
 
 
+class FakeAPIError(Exception):
+    def __init__(self, message, status_code=None):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+class TestFriendlyErrors(unittest.TestCase):
+    CHAPTERS = ["01-the-loop", "02-tools", "03-coding-agent", "04-memory", "05-rag", "06-mcp"]
+
+    def test_every_chapter_explains_api_errors_in_one_line(self):
+        connection = type("APIConnectionError", (Exception,), {})
+        cases = [
+            (FakeAPIError("401 invalid x-api-key", 401), "Not signed in"),
+            (TypeError("Could not resolve authentication method. Expected..."), "Not signed in"),
+            (FakeAPIError("400 Your credit balance is too low to access the API", 400),
+             "No API credits left"),
+            (FakeAPIError("529 overloaded", 529), "busy"),
+            (FakeAPIError("429 rate limit", 429), "busy"),
+            (connection("Connection refused"), "Could not reach the API"),
+            (FakeAPIError("404 model: not-a-model\nmore details", 404), "404 model: not-a-model"),
+        ]
+        for chapter in self.CHAPTERS:
+            explain = load(chapter).api_problem
+            for error, expected in cases:
+                with self.subTest(chapter=chapter, error=str(error)):
+                    self.assertIn(expected, explain(error))
+            # Bugs in our own code are not hidden behind a friendly message.
+            self.assertIsNone(explain(ValueError("bad value")))
+            self.assertIsNone(explain(TypeError("unsupported operand")))
+
+
 if __name__ == "__main__":
     unittest.main()

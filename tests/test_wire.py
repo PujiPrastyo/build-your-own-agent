@@ -8,11 +8,14 @@ response objects flow through the loop. Still no key, no network, no cost.
 Skipped automatically if the `anthropic` package is not installed.
 """
 
+import io
 import json
 import os
 import threading
 import unittest
+from contextlib import redirect_stdout
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from unittest import mock
 
 from test_offline import load
 
@@ -35,8 +38,10 @@ class FakeAPI(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["content-length"])))
         FakeAPI.requests.append({"path": self.path, "headers": dict(self.headers), "body": body})
-        payload = json.dumps(FakeAPI.script.pop(0)).encode()
-        self.send_response(200)
+        reply = FakeAPI.script.pop(0)
+        status, reply = reply if isinstance(reply, tuple) else (200, reply)
+        payload = json.dumps(reply).encode()
+        self.send_response(status)
         self.send_header("content-type", "application/json")
         self.send_header("content-length", str(len(payload)))
         self.end_headers()
@@ -88,6 +93,30 @@ class TestWire(unittest.TestCase):
         self.assertEqual(tool_turn["content"][0],
                          {"type": "tool_result", "tool_use_id": "toolu_9",
                           "content": "42", "is_error": False})
+
+    def test_api_error_is_one_line_and_the_turn_is_rolled_back(self):
+        FakeAPI.script = [
+            (400, {"type": "error", "error": {
+                "type": "invalid_request_error",
+                "message": "Your credit balance is too low to access the Anthropic API."}}),
+            message([{"type": "text", "text": "Hello again."}], "end_turn"),
+        ]
+        m = load("02-tools")
+        typed = iter(["hi", "hi again", "exit"])
+        out = io.StringIO()
+        env = {"ANTHROPIC_API_KEY": "test-key-not-real",
+               "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{self.server.server_port}"}
+        with mock.patch.dict(os.environ, env), \
+                mock.patch("builtins.input", lambda _prompt: next(typed)), \
+                redirect_stdout(out):
+            m.main()  # the real REPL, with the real SDK
+
+        self.assertIn("[!] No API credits left.", out.getvalue())
+        self.assertNotIn("Traceback", out.getvalue())
+        self.assertIn("claude> Hello again.", out.getvalue())
+        # The failed turn was dropped, so the retry starts a clean history.
+        self.assertEqual(FakeAPI.requests[1]["body"]["messages"],
+                         [{"role": "user", "content": "hi again"}])
 
 
 if __name__ == "__main__":
