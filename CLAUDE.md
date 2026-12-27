@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A tutorial that builds an AI coding agent from scratch in 6 chapters. The code is teaching material: a beginner should be able to read any chapter file top to bottom. Clarity beats cleverness and reuse.
+A tutorial that builds an AI coding agent from scratch in 7 chapters. The code is teaching material: a beginner should be able to read any chapter file top to bottom. Clarity beats cleverness and reuse.
 
 ## Commands
 
@@ -9,7 +9,6 @@ pip install -r requirements.txt                      # only dependency: anthropi
 python -m unittest discover -s tests -v              # all tests: offline, no API key, free
 python -m unittest discover -s tests -k TestChapter3 # one test class
 python 01-the-loop/agent.py                          # run a chapter
-python 06-mcp/agent.py python 06-mcp/mcp_server.py   # chapter 6 also needs a server command
 ```
 
 There is no build step or linter. Running a chapter calls the paid API and needs `ant auth login` or `ANTHROPIC_API_KEY`; use the tests to verify changes. Run chapter 3 only from a scratch folder, since it edits files and runs commands in the current directory.
@@ -18,7 +17,7 @@ CI runs the tests on Ubuntu and Windows with Python 3.10 and 3.13, so keep paths
 
 ## Layout
 
-- `NN-name/agent.py` + `README.md`: one standalone chapter each (loop, tools, coding agent, memory, RAG, MCP). `06-mcp/mcp_server.py` is the MCP server that chapter's client talks to.
+- `NN-name/agent.py` + `README.md`: one standalone chapter each (loop, tools, coding agent, memory, RAG, MCP, skills). `06-mcp/mcp_server.py` is the MCP server that chapter's client starts by default. `07-skills/skills/` holds example skills.
 - `tests/test_offline.py`: every chapter, driven by `FakeClient` with scripted responses. Chapters are imported with `load("NN-name")` because their folder names aren't valid module names.
 - `tests/test_wire.py`: the real SDK against a local fake API server; checks request format and error handling.
 

@@ -6,7 +6,7 @@ English · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md)
 
 **Learn how AI coding agents really work by building one from scratch.**
 
-6 chapters · one small Python file each · no agent framework · every line explained
+7 chapters · one small Python file each · no agent framework · every line explained
 
 [![tests](https://github.com/PujiPrastyo/build-your-own-agent/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -43,6 +43,7 @@ This repo builds it step by step, so by the end you can read any agent's source 
 | 4 | [Memory](04-memory/) | An assistant that remembers you across sessions | ~170 | Short-term = the messages list. Long-term = a file the model writes to. |
 | 5 | [RAG](05-rag/) | Q&A over your own docs, with citations | ~195 | BM25 search from scratch. No vector DB needed to start. |
 | 6 | [MCP](06-mcp/) | An MCP server *and* client, no SDK | ~285 | Tools can live in other programs. MCP is JSON-RPC over stdin/stdout. |
+| 7 | [Skills](07-skills/) | An agent that loads `SKILL.md` instructions on demand | ~200 | Show the model a menu. Load the full instructions only when needed. |
 
 Each chapter is **one self-contained file** you can read top to bottom in ~10 minutes.
 Chapters repeat a little code on purpose: you can open any single file and understand it without jumping around.
@@ -82,13 +83,13 @@ The tests replay scripted model responses, so they cost nothing. The MCP test ev
 - How permission prompts work, and where to put them
 - When RAG beats pasting everything into the prompt, and how ranking works
 - What MCP is under the marketing, and how to write a server in ~100 lines
+- What a skill is, and how an agent can have 50 of them without a giant prompt
 
 ## Roadmap: help build the next chapters
 
 | Chapter | Status |
 |---|---|
-| 07: Skills (load `SKILL.md` instructions on demand) | 🔜 next |
-| 08: Subagents (an agent that delegates to agents) | 💡 planned |
+| 08: Subagents (an agent that delegates to agents) | 🔜 next |
 | 09: Context management (what to do when the conversation gets too long) | 💡 planned |
 | 10: Evals (how do you know your agent got better?) | 💡 planned |
 | 11: Sandboxing (run untrusted commands safely) | 💡 planned |
