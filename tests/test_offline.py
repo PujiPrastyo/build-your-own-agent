@@ -227,6 +227,65 @@ class TestChapter6(unittest.TestCase):
                 os.environ.pop("NOTES_FILE", None)
 
 
+class TestChapter7(unittest.TestCase):
+    def setUp(self):
+        self.m = load("07-skills")
+        self.skills = self.m.find_skills(self.m.DEFAULT_SKILLS)
+        self.read_skill = self.m.make_read_skill(self.skills)
+
+    def test_prompt_has_descriptions_but_not_instructions(self):
+        system = self.m.build_system_prompt(self.skills)
+        self.assertEqual(set(self.skills), {"release-notes", "explain-simply"})
+        for skill in self.skills.values():
+            self.assertIn(skill["description"], system)
+        self.assertNotIn("Sort every change", system)
+
+    def test_instructions_then_extra_file_are_loaded_on_demand(self):
+        client = FakeClient(
+            reply(tool_use("read_skill", {"name": "release-notes"})),
+            reply(tool_use("read_skill", {"name": "release-notes", "file": "template.md"}, "b")),
+            reply(text("## 2.1: Dark mode")),
+        )
+        out = self.m.run_agent(client, self.m.build_system_prompt(self.skills),
+                               [{"role": "user", "content": "notes for 2.1"}],
+                               self.read_skill, log=quiet)
+        self.assertEqual(out, "## 2.1: Dark mode")
+        instructions = client.calls[1]["messages"][-1]["content"][0]
+        template = client.calls[2]["messages"][-1]["content"][0]
+        self.assertIn("Sort every change", instructions["content"])
+        self.assertNotIn("description:", instructions["content"])
+        self.assertIn("**Breaking**", template["content"])
+        self.assertFalse(instructions["is_error"] or template["is_error"])
+
+    def test_bad_requests_are_reported_to_the_model(self):
+        client = FakeClient(
+            reply(tool_use("read_skill", {"name": "nope"}, "a"),
+                  tool_use("read_skill", {"name": "release-notes",
+                                          "file": "../explain-simply/SKILL.md"}, "b"),
+                  tool_use("no_such_tool", {}, "c")),
+            reply(text("Sorry.")),
+        )
+        self.m.run_agent(client, "", [{"role": "user", "content": "x"}],
+                         self.read_skill, log=quiet)
+        results = client.calls[1]["messages"][-1]["content"]
+        self.assertEqual([r["is_error"] for r in results], [True, True, True])
+        self.assertIn("Available: explain-simply", results[0]["content"])
+        self.assertIn("outside the skill folder", results[1]["content"])
+
+    def test_header_parsing_and_discovery(self):
+        meta, body = self.m.parse_skill('---\nname: x\ndescription: "Use when: a"\n---\n\nDo it.\n')
+        self.assertEqual(meta, {"name": "x", "description": "Use when: a"})
+        self.assertEqual(body, "Do it.")
+        with tempfile.TemporaryDirectory() as tmp:
+            for folder, content in [("good", "---\ndescription: Works\n---\nHi"),
+                                    ("no-description", "just text")]:
+                os.mkdir(os.path.join(tmp, folder))
+                with open(os.path.join(tmp, folder, "SKILL.md"), "w", encoding="utf-8") as f:
+                    f.write(content)
+            os.mkdir(os.path.join(tmp, "not-a-skill"))
+            self.assertEqual(list(self.m.find_skills(tmp)), ["good"])
+
+
 class FakeAPIError(Exception):
     def __init__(self, message, status_code=None):
         super().__init__(message)
@@ -234,7 +293,8 @@ class FakeAPIError(Exception):
 
 
 class TestFriendlyErrors(unittest.TestCase):
-    CHAPTERS = ["01-the-loop", "02-tools", "03-coding-agent", "04-memory", "05-rag", "06-mcp"]
+    CHAPTERS = ["01-the-loop", "02-tools", "03-coding-agent", "04-memory", "05-rag", "06-mcp",
+                "07-skills"]
 
     def test_every_chapter_explains_api_errors_in_one_line(self):
         connection = type("APIConnectionError", (Exception,), {})

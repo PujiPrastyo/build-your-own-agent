@@ -6,7 +6,7 @@
 
 **Pahami cara kerja AI coding agent yang sebenarnya, dengan membangunnya sendiri dari nol.**
 
-6 bab · satu file Python kecil per bab · tanpa framework agent · setiap baris dijelaskan
+7 bab · satu file Python kecil per bab · tanpa framework agent · setiap baris dijelaskan
 
 [![tests](https://github.com/PujiPrastyo/build-your-own-agent/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -45,6 +45,7 @@ Repo ini membangunnya langkah demi langkah. Di akhir, Anda bisa membaca kode sum
 | 4 | [Memory](04-memory/) | Asisten yang mengingat Anda antar-sesi | ~170 | Jangka pendek = list `messages`. Jangka panjang = file yang ditulis oleh model. |
 | 5 | [RAG](05-rag/) | Tanya-jawab atas dokumen Anda sendiri, lengkap dengan sitasi | ~195 | Pencarian BM25 dari nol. Tidak perlu vector database untuk mulai. |
 | 6 | [MCP](06-mcp/) | Server *dan* client MCP, tanpa SDK | ~285 | Tool bisa tinggal di program lain. MCP adalah JSON-RPC lewat stdin/stdout. |
+| 7 | [Skills](07-skills/) | Agent yang memuat instruksi `SKILL.md` saat dibutuhkan | ~200 | Tunjukkan daftar menu ke model. Muat instruksi lengkapnya hanya saat diperlukan. |
 
 Setiap bab adalah **satu file mandiri** yang bisa dibaca dari atas ke bawah.
 Beberapa potong kode sengaja diulang antar-bab, supaya Anda bisa membuka file mana pun dan langsung paham tanpa melompat ke file lain.
@@ -84,13 +85,13 @@ Tes memutar ulang respons model yang sudah diskrip, jadi gratis. Tes MCP bahkan 
 - Cara kerja permintaan izin, dan di mana meletakkannya
 - Kapan RAG lebih baik daripada menempelkan semuanya ke prompt, dan bagaimana pemeringkatan bekerja
 - Apa itu MCP tanpa bahasa pemasaran, dan cara menulis server-nya dalam ~100 baris
+- Apa itu skill, dan bagaimana agent bisa punya 50 skill tanpa prompt raksasa
 
 ## Roadmap: bantu tulis bab berikutnya
 
 | Bab | Status |
 |---|---|
-| 07: Skills (memuat instruksi `SKILL.md` saat dibutuhkan) | 🔜 berikutnya |
-| 08: Subagents (agent yang mendelegasikan tugas ke agent lain) | 💡 direncanakan |
+| 08: Subagents (agent yang mendelegasikan tugas ke agent lain) | 🔜 berikutnya |
 | 09: Context management (apa yang dilakukan saat percakapan terlalu panjang) | 💡 direncanakan |
 | 10: Evals (bagaimana tahu agent Anda makin baik?) | 💡 direncanakan |
 | 11: Sandboxing (menjalankan perintah yang tidak tepercaya dengan aman) | 💡 direncanakan |

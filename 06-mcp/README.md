@@ -45,8 +45,4 @@ claude mcp add notes -- python /full/path/to/06-mcp/mcp_server.py
 3. Add a `resources/list` method to the server (MCP can serve data, not just tools).
 4. Rewrite the server in another language. The client won't notice.
 
----
-
-**You made it.** You've built a chatbot, a tool-using agent, a coding agent, memory, RAG and MCP from scratch.
-
-**Next up:** [Roadmap](../README.md#roadmap-help-build-the-next-chapters). Help write chapter 7!
+**Next:** [Chapter 7: Skills →](../07-skills/)
