@@ -286,6 +286,64 @@ class TestChapter7(unittest.TestCase):
             self.assertEqual(list(self.m.find_skills(tmp)), ["good"])
 
 
+class TestChapter8(unittest.TestCase):
+    def setUp(self):
+        self.m = load("08-subagents")
+        self.tmp = tempfile.TemporaryDirectory()
+        with open(os.path.join(self.tmp.name, "big.txt"), "w", encoding="utf-8") as f:
+            f.write("SECRET_DETAIL\n" * 100)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_main(self, *responses):
+        client = FakeClient(*responses)
+        self.log = []
+        agent = self.m.make_agents(client, self.tmp.name, log=self.log.append)
+        messages = [{"role": "user", "content": "What is in big.txt?"}]
+        return client, messages, self.m.run_agent(client, agent, messages, log=self.log.append)
+
+    def test_only_the_report_reaches_the_main_agent(self):
+        client, messages, out = self.run_main(
+            reply(tool_use("delegate", {"task": "Summarize big.txt"})),     # main
+            reply(tool_use("read_file", {"path": "big.txt"}, "sub_1")),     # subagent
+            reply(text("One line, 100 times.")),                            # subagent
+            reply(text("It repeats one line.")),                            # main
+        )
+        self.assertEqual(out, "It repeats one line.")
+        # The subagent starts with nothing but its task...
+        self.assertEqual(client.calls[1]["messages"],
+                         [{"role": "user", "content": "Summarize big.txt"}])
+        # ...it did read the file...
+        self.assertIn("SECRET_DETAIL", client.calls[2]["messages"][-1]["content"][0]["content"])
+        # ...and the main agent's history holds the report, not the file.
+        self.assertEqual(messages[2]["content"][0]["content"], "One line, 100 times.")
+        self.assertNotIn("SECRET_DETAIL", str(messages))
+        self.assertTrue(any("reported 20" in line for line in self.log))
+
+    def test_each_agent_has_its_own_tools(self):
+        client, _, _ = self.run_main(
+            reply(tool_use("delegate", {"task": "t"})),
+            reply(tool_use("delegate", {"task": "nested"}, "sub_1")),  # not allowed
+            reply(text("Can't delegate.")),
+            reply(text("ok")),
+        )
+        names = [[t["name"] for t in call["tools"]] for call in client.calls]
+        self.assertEqual(names[0], ["list_files", "delegate"])
+        self.assertEqual(names[1], ["list_files", "read_file"])
+        nested = client.calls[2]["messages"][-1]["content"][0]
+        self.assertTrue(nested["is_error"])
+        self.assertIn("unknown tool", nested["content"])
+
+    def test_files_stay_inside_the_project(self):
+        tools = self.m.make_file_tools(self.tmp.name)
+        self.assertEqual(tools["list_files"]["fn"](), "big.txt")
+        with self.assertRaises(PermissionError):
+            tools["read_file"]["fn"]("../../etc/passwd")
+        with self.assertRaises(PermissionError):
+            tools["list_files"]["fn"]("../*")
+
+
 class FakeAPIError(Exception):
     def __init__(self, message, status_code=None):
         super().__init__(message)
@@ -294,7 +352,7 @@ class FakeAPIError(Exception):
 
 class TestFriendlyErrors(unittest.TestCase):
     CHAPTERS = ["01-the-loop", "02-tools", "03-coding-agent", "04-memory", "05-rag", "06-mcp",
-                "07-skills"]
+                "07-skills", "08-subagents"]
 
     def test_every_chapter_explains_api_errors_in_one_line(self):
         connection = type("APIConnectionError", (Exception,), {})

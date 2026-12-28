@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A tutorial that builds an AI coding agent from scratch in 7 chapters. The code is teaching material: a beginner should be able to read any chapter file top to bottom. Clarity beats cleverness and reuse.
+A tutorial that builds an AI coding agent from scratch in 8 chapters. The code is teaching material: a beginner should be able to read any chapter file top to bottom. Clarity beats cleverness and reuse.
 
 ## Commands
 
@@ -17,7 +17,7 @@ CI runs the tests on Ubuntu and Windows with Python 3.10 and 3.13, so keep paths
 
 ## Layout
 
-- `NN-name/agent.py` + `README.md`: one standalone chapter each (loop, tools, coding agent, memory, RAG, MCP, skills). `06-mcp/mcp_server.py` is the MCP server that chapter's client starts by default. `07-skills/skills/` holds example skills.
+- `NN-name/agent.py` + `README.md`: one standalone chapter each (loop, tools, coding agent, memory, RAG, MCP, skills, subagents). `06-mcp/mcp_server.py` is the MCP server that chapter's client starts by default. `07-skills/skills/` holds example skills.
 - `tests/test_offline.py`: every chapter, driven by `FakeClient` with scripted responses. Chapters are imported with `load("NN-name")` because their folder names aren't valid module names.
 - `tests/test_wire.py`: the real SDK against a local fake API server; checks request format and error handling.
 
