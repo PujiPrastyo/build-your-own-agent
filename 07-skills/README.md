@@ -72,8 +72,4 @@ Try these and watch the `[skill]` lines:
 3. Print `len(system)` and compare it with the total size of all the skill files. How does the gap grow with 50 skills?
 4. Add `read_skill` to the coding agent from Chapter 3, so a skill can ship a script the agent runs (with your approval).
 
----
-
-**You made it.** You've built a chatbot, a tool-using agent, a coding agent, memory, RAG, MCP and skills from scratch.
-
-**Next up:** [Roadmap](../README.md#roadmap-help-build-the-next-chapters). Help write chapter 8!
+**Next:** [Chapter 8: Subagents →](../08-subagents/)

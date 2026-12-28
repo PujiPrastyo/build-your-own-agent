@@ -6,7 +6,7 @@
 
 **从零动手，弄懂 AI 编程智能体到底是怎么工作的。**
 
-7 个章节 · 每章一个小小的 Python 文件 · 不用任何智能体框架 · 每一行都有讲解
+8 个章节 · 每章一个小小的 Python 文件 · 不用任何智能体框架 · 每一行都有讲解
 
 [![tests](https://github.com/PujiPrastyo/build-your-own-agent/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -44,6 +44,7 @@
 | 5 | [RAG（检索增强生成）](05-rag/) | 基于你自己文档的问答，带引用出处 | ~195 | 从零实现 BM25 搜索。入门阶段不需要向量数据库。 |
 | 6 | [MCP](06-mcp/) | 一个 MCP 服务器*和*客户端，不用 SDK | ~285 | 工具可以住在别的程序里。MCP 就是跑在 stdin/stdout 上的 JSON-RPC。 |
 | 7 | [Skills（技能）](07-skills/) | 一个按需加载 `SKILL.md` 指令的智能体 | ~200 | 先给模型看一份菜单，需要时才加载完整指令。 |
+| 8 | [Subagents（子智能体）](08-subagents/) | 一个把调研工作交给另一个智能体的智能体 | ~200 | 子智能体就是一个工具：用一份全新的消息列表再跑一遍循环。 |
 
 每一章都是**一个自包含的文件**，从头读到尾大约 10 分钟。
 各章之间故意重复了一点代码：这样你打开任何一个文件，不用来回跳转就能看懂。
@@ -84,13 +85,13 @@ python -m unittest discover -s tests -v
 - 什么时候 RAG 比把一切都粘进提示词更好，排名又是怎么算的
 - 抛开营销话术，MCP 到底是什么，以及怎么用约 100 行写一个服务器
 - 技能（skill）是什么，以及智能体怎么拥有 50 个技能却不需要巨大的提示词
+- 子智能体是什么，以及什么时候值得为它多花几次模型调用
 
 ## 路线图：来一起做接下来的章节
 
 | 章节 | 状态 |
 |---|---|
-| 08: Subagents（智能体把活派给智能体） | 🔜 下一章 |
-| 09: Context management（对话太长了怎么办） | 💡 计划中 |
+| 09: Context management（对话太长了怎么办） | 🔜 下一章 |
 | 10: Evals（怎么知道你的智能体变好了？） | 💡 计划中 |
 | 11: Sandboxing（安全地运行不可信命令） | 💡 计划中 |
 | 移植版：TypeScript · Go · Rust | 🙋 欢迎贡献者 |
