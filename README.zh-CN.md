@@ -6,7 +6,7 @@
 
 **从零动手，弄懂 AI 编程智能体到底是怎么工作的。**
 
-8 个章节 · 每章一个小小的 Python 文件 · 不用任何智能体框架 · 每一行都有讲解
+9 个章节 · 每章一个小小的 Python 文件 · 不用任何智能体框架 · 每一行都有讲解
 
 [![tests](https://github.com/PujiPrastyo/build-your-own-agent/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -45,6 +45,7 @@
 | 6 | [MCP](06-mcp/) | 一个 MCP 服务器*和*客户端，不用 SDK | ~285 | 工具可以住在别的程序里。MCP 就是跑在 stdin/stdout 上的 JSON-RPC。 |
 | 7 | [Skills（技能）](07-skills/) | 一个按需加载 `SKILL.md` 指令的智能体 | ~200 | 先给模型看一份菜单，需要时才加载完整指令。 |
 | 8 | [Subagents（子智能体）](08-subagents/) | 一个把调研工作交给另一个智能体的智能体 | ~200 | 子智能体就是一个工具：用一份全新的消息列表再跑一遍循环。 |
+| 9 | [Context Management（上下文管理）](09-context-management/) | 一个在历史过长时会自己做总结的智能体 | ~205 | 每次调用都量一下大小。超过上限，就用摘要替换历史。 |
 
 每一章都是**一个自包含的文件**，从头读到尾大约 10 分钟。
 各章之间故意重复了一点代码：这样你打开任何一个文件，不用来回跳转就能看懂。
@@ -86,13 +87,13 @@ python -m unittest discover -s tests -v
 - 抛开营销话术，MCP 到底是什么，以及怎么用约 100 行写一个服务器
 - 技能（skill）是什么，以及智能体怎么拥有 50 个技能却不需要巨大的提示词
 - 子智能体是什么，以及什么时候值得为它多花几次模型调用
+- 对话太长时会发生什么，以及压缩（compaction）如何解决这个问题
 
 ## 路线图：来一起做接下来的章节
 
 | 章节 | 状态 |
 |---|---|
-| 09: Context management（对话太长了怎么办） | 🔜 下一章 |
-| 10: Evals（怎么知道你的智能体变好了？） | 💡 计划中 |
+| 10: Evals（怎么知道你的智能体变好了？） | 🔜 下一章 |
 | 11: Sandboxing（安全地运行不可信命令） | 💡 计划中 |
 | 移植版：TypeScript · Go · Rust | 🙋 欢迎贡献者 |
 

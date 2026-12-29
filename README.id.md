@@ -6,7 +6,7 @@
 
 **Pahami cara kerja AI coding agent yang sebenarnya, dengan membangunnya sendiri dari nol.**
 
-8 bab · satu file Python kecil per bab · tanpa framework agent · setiap baris dijelaskan
+9 bab · satu file Python kecil per bab · tanpa framework agent · setiap baris dijelaskan
 
 [![tests](https://github.com/PujiPrastyo/build-your-own-agent/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -47,6 +47,7 @@ Repo ini membangunnya langkah demi langkah. Di akhir, Anda bisa membaca kode sum
 | 6 | [MCP](06-mcp/) | Server *dan* client MCP, tanpa SDK | ~285 | Tool bisa tinggal di program lain. MCP adalah JSON-RPC lewat stdin/stdout. |
 | 7 | [Skills](07-skills/) | Agent yang memuat instruksi `SKILL.md` saat dibutuhkan | ~200 | Tunjukkan daftar menu ke model. Muat instruksi lengkapnya hanya saat diperlukan. |
 | 8 | [Subagents](08-subagents/) | Agent yang mendelegasikan riset ke agent lain | ~200 | Subagent adalah tool yang menjalankan loop lagi dengan list `messages` baru. |
+| 9 | [Context Management](09-context-management/) | Agent yang meringkas riwayatnya sendiri saat terlalu panjang | ~205 | Ukur setiap panggilan. Lewat batas, ganti riwayat dengan ringkasan. |
 
 Setiap bab adalah **satu file mandiri** yang bisa dibaca dari atas ke bawah.
 Beberapa potong kode sengaja diulang antar-bab, supaya Anda bisa membuka file mana pun dan langsung paham tanpa melompat ke file lain.
@@ -88,13 +89,13 @@ Tes memutar ulang respons model yang sudah diskrip, jadi gratis. Tes MCP bahkan 
 - Apa itu MCP tanpa bahasa pemasaran, dan cara menulis server-nya dalam ~100 baris
 - Apa itu skill, dan bagaimana agent bisa punya 50 skill tanpa prompt raksasa
 - Apa itu subagent, dan kapan mendelegasikan tugas sepadan dengan panggilan model tambahannya
+- Apa yang terjadi saat percakapan terlalu panjang, dan bagaimana compaction mengatasinya
 
 ## Roadmap: bantu tulis bab berikutnya
 
 | Bab | Status |
 |---|---|
-| 09: Context management (apa yang dilakukan saat percakapan terlalu panjang) | 🔜 berikutnya |
-| 10: Evals (bagaimana tahu agent Anda makin baik?) | 💡 direncanakan |
+| 10: Evals (bagaimana tahu agent Anda makin baik?) | 🔜 berikutnya |
 | 11: Sandboxing (menjalankan perintah yang tidak tepercaya dengan aman) | 💡 direncanakan |
 | Port: TypeScript · Go · Rust | 🙋 terbuka untuk kontributor |
 

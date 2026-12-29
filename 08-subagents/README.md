@@ -55,8 +55,4 @@ Try: *"How do chapters 4 and 7 differ in what they put in the system prompt?"* T
 3. Give the main agent `read_file` too. When does it still choose to delegate?
 4. Use a smaller, cheaper model for the researcher. Do the reports get worse?
 
----
-
-**You made it.** You've built a chatbot, a tool-using agent, a coding agent, memory, RAG, MCP, skills and subagents from scratch.
-
-**Next up:** [Roadmap](../README.md#roadmap-help-build-the-next-chapters). Help write chapter 9!
+**Next:** [Chapter 9: Context Management →](../09-context-management/)

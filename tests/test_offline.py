@@ -34,10 +34,11 @@ def tool_use(name, input, id="toolu_1"):
     return NS(type="tool_use", name=name, input=input, id=id)
 
 
-def reply(*blocks, stop=None):
+def reply(*blocks, stop=None, tokens=0):
     if stop is None:
         stop = "tool_use" if any(b.type == "tool_use" for b in blocks) else "end_turn"
-    return NS(content=list(blocks), stop_reason=stop)
+    return NS(content=list(blocks), stop_reason=stop,
+              usage=NS(input_tokens=tokens, output_tokens=0))
 
 
 class FakeClient:
@@ -344,6 +345,76 @@ class TestChapter8(unittest.TestCase):
             tools["list_files"]["fn"]("../*")
 
 
+class TestChapter9(unittest.TestCase):
+    def setUp(self):
+        self.m = load("09-context-management")
+        self.tmp = tempfile.TemporaryDirectory()
+        with open(os.path.join(self.tmp.name, "big.txt"), "w", encoding="utf-8") as f:
+            f.write("".join(f"line {i}\n" for i in range(1, 251)))
+        self.tools = self.m.make_tools(self.tmp.name)
+        self.big = self.m.CONTEXT_LIMIT + 1
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def ask(self, client, chat, request):
+        return self.m.run_agent(client, self.tools, chat, request, log=quiet)
+
+    def test_short_conversations_are_left_alone(self):
+        client = FakeClient(reply(text("a"), tokens=self.m.CONTEXT_LIMIT), reply(text("b")))
+        chat = {"messages": [], "tokens": 0}
+        self.ask(client, chat, "one")
+        self.ask(client, chat, "two")
+        self.assertEqual(len(client.calls), 2)
+        self.assertEqual(len(chat["messages"]), 4)
+
+    def test_compacts_in_the_middle_of_a_tool_loop(self):
+        client = FakeClient(
+            reply(tool_use("read_file", {"path": "big.txt"}), tokens=self.big),
+            reply(text("big.txt counts lines.")),              # the summary
+            reply(text("It has 250 lines."), tokens=50),       # back to work
+        )
+        chat = {"messages": [], "tokens": 0}
+        self.assertEqual(self.ask(client, chat, "How long is big.txt?"), "It has 250 lines.")
+
+        summary_call, next_call = client.calls[1], client.calls[2]
+        # The summary call sees the whole history, tool result included, and can't use tools.
+        self.assertEqual(summary_call["tool_choice"], {"type": "none"})
+        self.assertIn("line 1\n", summary_call["messages"][2]["content"][0]["content"])
+        # The next call starts over: one message with the summary and the exact request.
+        self.assertEqual(len(next_call["messages"]), 1)
+        self.assertIn("big.txt counts lines.", next_call["messages"][0]["content"])
+        self.assertIn("How long is big.txt?", next_call["messages"][0]["content"])
+        self.assertEqual(chat["tokens"], 50)
+        self.assertEqual([m["role"] for m in chat["messages"]], ["user", "assistant"])
+
+    def test_compacts_before_a_new_question(self):
+        client = FakeClient(reply(text("a"), tokens=self.big), reply(text("S")), reply(text("b")))
+        chat = {"messages": [], "tokens": 0}
+        self.ask(client, chat, "one")
+        self.assertEqual(self.ask(client, chat, "two"), "b")
+        self.assertTrue(client.calls[2]["messages"][0]["content"].endswith("two"))
+
+    def test_failed_summary_keeps_the_history(self):
+        for bad in (reply(text("half a summ"), stop="max_tokens"), reply(stop="refusal"), reply()):
+            client = FakeClient(bad, reply(text("ok")))
+            chat = {"messages": [{"role": "user", "content": "one"},
+                                 {"role": "assistant", "content": "a"}], "tokens": self.big}
+            self.assertEqual(self.ask(client, chat, "two"), "ok")
+            self.assertEqual(client.calls[1]["messages"][0]["content"], "one")
+            self.assertEqual(len(chat["messages"]), 4)
+
+    def test_files_are_read_in_pages(self):
+        read_file = self.tools["read_file"]
+        self.assertIn("line 200\n", read_file("big.txt"))
+        self.assertNotIn("line 201\n", read_file("big.txt"))
+        self.assertIn("(50 more lines)", read_file("big.txt"))
+        self.assertIn("  250  line 250", read_file("big.txt", start=201))
+        self.assertNotIn("more lines", read_file("big.txt", start=201))
+        with self.assertRaises(PermissionError):
+            read_file("../../etc/passwd")
+
+
 class FakeAPIError(Exception):
     def __init__(self, message, status_code=None):
         super().__init__(message)
@@ -352,7 +423,7 @@ class FakeAPIError(Exception):
 
 class TestFriendlyErrors(unittest.TestCase):
     CHAPTERS = ["01-the-loop", "02-tools", "03-coding-agent", "04-memory", "05-rag", "06-mcp",
-                "07-skills", "08-subagents"]
+                "07-skills", "08-subagents", "09-context-management"]
 
     def test_every_chapter_explains_api_errors_in_one_line(self):
         connection = type("APIConnectionError", (Exception,), {})

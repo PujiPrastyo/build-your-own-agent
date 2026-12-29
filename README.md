@@ -6,7 +6,7 @@ English · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md)
 
 **Learn how AI coding agents really work by building one from scratch.**
 
-8 chapters · one small Python file each · no agent framework · every line explained
+9 chapters · one small Python file each · no agent framework · every line explained
 
 [![tests](https://github.com/PujiPrastyo/build-your-own-agent/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -45,6 +45,7 @@ This repo builds it step by step, so by the end you can read any agent's source 
 | 6 | [MCP](06-mcp/) | An MCP server *and* client, no SDK | ~285 | Tools can live in other programs. MCP is JSON-RPC over stdin/stdout. |
 | 7 | [Skills](07-skills/) | An agent that loads `SKILL.md` instructions on demand | ~200 | Show the model a menu. Load the full instructions only when needed. |
 | 8 | [Subagents](08-subagents/) | An agent that delegates research to another agent | ~200 | A subagent is a tool that runs the loop again with a fresh messages list. |
+| 9 | [Context Management](09-context-management/) | An agent that summarizes its own history when it gets too long | ~205 | Measure every call. Past a limit, replace the history with a summary. |
 
 Each chapter is **one self-contained file** you can read top to bottom in ~10 minutes.
 Chapters repeat a little code on purpose: you can open any single file and understand it without jumping around.
@@ -86,13 +87,13 @@ The tests replay scripted model responses, so they cost nothing. The MCP test ev
 - What MCP is under the marketing, and how to write a server in ~100 lines
 - What a skill is, and how an agent can have 50 of them without a giant prompt
 - What a subagent is, and when delegating is worth the extra model calls
+- What happens when a conversation gets too long, and how compaction fixes it
 
 ## Roadmap: help build the next chapters
 
 | Chapter | Status |
 |---|---|
-| 09: Context management (what to do when the conversation gets too long) | 🔜 next |
-| 10: Evals (how do you know your agent got better?) | 💡 planned |
+| 10: Evals (how do you know your agent got better?) | 🔜 next |
 | 11: Sandboxing (run untrusted commands safely) | 💡 planned |
 | Ports: TypeScript · Go · Rust | 🙋 open for contributors |
 
