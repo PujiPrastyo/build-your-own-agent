@@ -75,6 +75,18 @@ class TestChapter1(unittest.TestCase):
 
 
 class TestChapter2(unittest.TestCase):
+    def test_logs_usage_for_each_model_call(self):
+        m = load("02-tools")
+        first = reply(tool_use("calculator", {"expression": "6*7"}))
+        first.usage = NS(input_tokens=1234, output_tokens=56)
+        last = reply(text("42"))
+        last.usage = NS(input_tokens=1340, output_tokens=2)
+        lines = []
+        answer = m.run_agent(FakeClient(first, last), [], log=lines.append)
+        self.assertEqual(answer, "42")
+        self.assertEqual([line.strip() for line in lines if "[usage]" in line],
+                         ["[usage] in=1,234 out=56", "[usage] in=1,340 out=2"])
+
     def test_tool_loop(self):
         m = load("02-tools")
         client = FakeClient(

@@ -50,11 +50,13 @@ python 02-tools/agent.py
 
 Try: *"What's 2\*\*64, what time is it, and what's in README.md?"* and watch it call three tools.
 
+Each `[usage]` line shows input and output tokens for one model call. Watch the input grow after a tool call as the next request sends the conversation again, including the tool result.
+
 ## Try it yourself
 
 1. Add a `write_file` tool. (Chapter 3 shows a safe way.)
 2. Ask *"what's 1/0?"* and watch the error go back to the model. What does it do with it?
 3. Make a tool description deliberately vague. How does the agent's behaviour change?
-4. Log `response.usage` per step. How do tool results affect token usage?
+4. Compare the next `in` count after reading a short file and a long one. How much did each result add?
 
 **Next:** [Chapter 3: A Coding Agent →](../03-coding-agent/)
