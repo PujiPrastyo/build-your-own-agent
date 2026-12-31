@@ -1,41 +1,36 @@
-[English](README.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · বাংলা
+<div align="center">
+
+<img src="docs/logo.svg" alt="Build Your Own Agent" width="96" />
 
 # Build Your Own Agent
 
-AI coding agent আসলে কীভাবে কাজ করে শিখুন — শুরু থেকে একটি তৈরি করে। প্রতি অধ্যায়ে একটি ছোট Python ফাইল। কোনো framework নেই। কোনো জাদু নেই।
+[English](README.md) · [简体中文](README.zh-CN.md) · [Bahasa Indonesia](README.id.md) · বাংলা
 
-LangChain নেই, LangGraph নেই, agent SDK নেই। শুধু `anthropic` package এবং standard library। কারণ একবার loop-টি নিজে লিখলে, প্রতিটি framework-ই হঠাৎ সহজ মনে হয় — আর আপনি বুঝতে পারেন কোনগুলোর আপনার আসলে দরকার নেই।
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](tests/)
+[![Chapters](https://img.shields.io/badge/chapters-8-orange.svg)](#অধ্যায়সমূহ)
 
-```
-         ┌──────────────────────────────────────┐
-         │                                      │
-         ▼                                      │
-  ┌─────────────┐   tool_use    ┌───────────┐   │
-  │    model    │ ─────────────▶│ your code │   │
-  │  (Claude)   │◀───────────── │  runs it  │───┘
-  └─────────────┘  tool_result  └───────────┘
-         │
-         │ end_turn
-         ▼
-       answer
-```
+</div>
 
-এটাই পুরো ধারণা। বাকি সবই বিস্তারিত।
+AI coding agent আসলে কীভাবে কাজ করে শিখুন — শুরু থেকে একটি তৈরি করে। প্রতি অধ্যায়ে একটি ছোট Python ফাইল, কোনো framework নেই, কিছুই আড়াল করা হয়নি।
+
+বেশিরভাগ agent tutorial হলো একটি framework-এর API tour। এটি নয়। এখানে আপনি নিজে tool call, loop আর context লেখেন — তারপর memory, RAG, MCP, skills আর subagent যোগ করেন। প্রতিটি অধ্যায় একটি ফাইল যা আপনি কয়েক মিনিটে পড়তে পারেন, তারপর নিজে লিখে ফেলতে পারেন।
 
 ## অধ্যায়সমূহ
 
-| # | অধ্যায় | লাইন | মূল ধারণা |
-|---|---------|-------|----------|
-| 01 | [The loop](01-the-loop/) | ~90 | API stateless। আপনি একটি list আবার পাঠান। |
-| 02 | [Tools](02-tools/) | ~180 | `stop_reason` আপনাকে বলে কখন থামতে হবে। |
-| 03 | [Coding agent](03-coding-agent/) | ~230 | সুনির্দিষ্ট edit, sandboxed path, মানুষ প্রতিটি পরিবর্তন অনুমোদন করে। |
-| 04 | [Memory](04-memory/) | ~170 | Short-term হলো messages list। Long-term হলো একটি ফাইল যাতে model লেখে। |
-| 05 | [RAG](05-rag/) | ~200 | শুরু থেকে BM25। শুরু করতে vector DB লাগে না। |
-| 06 | [MCP](06-mcp/) | ~190 | Tool অন্য program-এ থাকতে পারে। MCP হলো stdin/stdout-এর ওপর JSON-RPC। |
-| 07 | [Skills](07-skills/) | ~150 | Model-কে একটি মেনু দেখান। দরকার হলেই পুরো নির্দেশনা লোড করুন। |
-| 08 | [Subagents](08-subagents/) | ~170 | একটি subagent হলো এমন একটি tool যা নতুন messages list নিয়ে আবার loop চালায়। |
+| # | অধ্যায় | আপনি যা তৈরি করবেন | মূল ধারণা |
+|---|---|---|---|
+| 01 | [The Loop](01-the-loop/) | একটি LLM-এর চারপাশে একটি tool-calling loop | agent *মানেই* loop |
+| 02 | [Tools](02-tools/) | read, write, edit, bash | schema, dispatch, নিরাপত্তা |
+| 03 | [Coding Agent](03-coding-agent/) | 01 + 02 মিলে একটি কাজ করা coding agent | একটি আসল কাজ, শেষ পর্যন্ত |
+| 04 | [Memory](04-memory/) | session-এর মধ্যে টিকে থাকা ফাইল-ভিত্তিক memory | context window ≠ memory |
+| 05 | [RAG](05-rag/) | আপনার নিজের document-এর ওপর retrieval | retrieve, তারপর generate |
+| 06 | [MCP](06-mcp/) | একটি MCP server-এর client এবং একটি server | অন্যের tool, একটি protocol-এর মাধ্যমে |
+| 07 | [Skills](07-skills/) | একটি ফোল্ডার থেকে লোড করা নির্দেশনা | prompt হিসেবে capability |
+| 08 | [Subagents](08-subagents/) | যে agent আরেকটি agent চালু করে | context isolation |
 
-প্রতিটি অধ্যায়ে একটি README (ধারণা, একটি diagram, চালানোর উপায়, নিজে চেষ্টা করার অনুশীলনী) এবং একটি `agent.py` আছে। পরপর পড়ুন, অথবা যেটিতে আগ্রহ সেখানে যান — প্রতিটি অধ্যায় নিজে নিজে চলে।
+প্রতিটি অধ্যায়ের নিজস্ব README আছে যা ব্যাখ্যা করে *কেন*, তারপর একটি ফাইল। অধ্যায়গুলো পরপর পড়ুন — প্রতিটি আগেরটির ওপর দাঁড়িয়ে।
 
 ## Quickstart
 
@@ -43,60 +38,63 @@ LangChain নেই, LangGraph নেই, agent SDK নেই। শুধু `a
 git clone https://github.com/PujiPrastyo/build-your-own-agent.git
 cd build-your-own-agent
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 
-python 01-the-loop/agent.py "What is 2 + 2?"
-python 03-coding-agent/agent.py "Add a docstring to every function in utils.py"
+ant auth login                 # অথবা: export ANTHROPIC_API_KEY=sk-ant-...
+python 01-the-loop/agent.py "What is 17 * 23? Use the calculator."
 ```
 
-Python 3.10+। একটি Anthropic API key লাগবে — [console.anthropic.com](https://console.anthropic.com) থেকে নিন। অধ্যায়গুলো default হিসেবে `claude-sonnet-5` ব্যবহার করে; সস্তা চালানোর জন্য যেকোনো ফাইলের ওপরে `MODEL` বদলে দিন।
-
-> **খরচ:** এই অধ্যায়গুলো ছোট। পুরো repo একবার চালাতে কয়েক সেন্টের বেশি খরচ হওয়ার কথা নয়।
-
-Test চালান (কোনো API key লাগে না — model mock করা):
-
-```bash
-python -m pytest tests/ -q
-```
+শুধু standard library। `requirements.txt`-এ একটি মাত্র dependency (`requests`) আছে, আর সেটি ইচ্ছাকৃতভাবেই একটি dependency — যাতে আপনি দেখতে পান wire-এ আসলে কী যায়।
 
 ## এটি কার জন্য
 
-- আপনি Claude Code / Cursor / Copilot ব্যবহার করেছেন এবং ভেতরে কী ঘটে তা জানতে চান
-- আপনি একটি agent framework চেষ্টা করেছেন এবং মনে হয়েছে এটি প্রয়োজনের চেয়ে বেশি কিছু লুকিয়ে রাখছে
-- আপনি একটি interview-র জন্য প্রস্তুতি নিচ্ছেন এবং "agent কীভাবে কাজ করে" — এর আসল উত্তর চান
-- আপনি Python জানেন। এটুকুই যথেষ্ট।
+- **Python ডেভেলপার** যারা agent ব্যবহার করেছেন কিন্তু কখনো একটি তৈরি করেননি।
+- **Framework ব্যবহারকারী** যারা `create_react_agent()`-এর ভেতরে কী হয় তা জানতে চান।
+- **শিক্ষার্থী ও শিক্ষক** যাদের এমন code দরকার যা একবার বসেই পড়া যায়।
+
+আপনার দরকার Python-এর প্রাথমিক জ্ঞান এবং একটি API key। Machine learning-এর দরকার নেই।
 
 ## শেষে আপনি যা ব্যাখ্যা করতে পারবেন
 
-- কেন "memory" বেশিরভাগ ক্ষেত্রে শুধুই একটি list যা আপনি আবার পাঠান
-- Tool calling আসলে কী (একটি schema, একটি নাম, এবং আপনার code dispatch করছে)
-- RAG আর long context-এর মধ্যে পার্থক্য, এবং কখন কোনটি
-- MCP কী সমস্যা সমাধান করে, আর কখন এটি অতিরিক্ত জটিলতা
-- Skills কেন progressive disclosure, কোনো plugin system নয়
-- Subagent কেন context বিচ্ছিন্ন রাখার বিষয়, parallelism-এর নয়
+- একটি tool call আসলে কী (এটি শুধুই text)
+- কেন loop-ই agent, model নয়
+- আসল agent-গুলো context window কীভাবে সামলায়
+- Memory, RAG আর skills-এর মধ্যে পার্থক্য (এগুলো আলাদা সমস্যা সমাধান করে)
+- MCP আসলে কী করে — এবং কখন আপনার এটি দরকার নেই
+- কেন subagent context isolation-এর জন্য, parallelism-এর জন্য নয়
+- Tool-এর নিরাপত্তা: allowlist, sandbox, approval
+- কোনো framework ছাড়া একটি agent কীভাবে test করবেন
 
 ## Roadmap
 
-| অধ্যায় | বিষয় | অবস্থা |
-|---------|-------|--------|
-| 09 | Context compaction — conversation খুব বড় হয়ে গেলে তা সংক্ষেপ করা | পরিকল্পিত |
-| 10 | Streaming ও token বাজেট | পরিকল্পিত |
-| 11 | Evaluation — আপনার agent আদৌ কাজ করে কিনা কীভাবে বুঝবেন | পরিকল্পিত |
-
-কোনোটি চান? [একটি issue খুলুন](../../issues)। যেগুলোতে সবচেয়ে বেশি 👍 পাব, সেগুলো আগে লিখব।
+| অবস্থা | বিষয় |
+|---|---|
+| ✅ | অধ্যায় 01–08 |
+| 🔜 | Context compaction (একটি লম্বা conversation সংক্ষেপ করা) |
+| 🔜 | Human-in-the-loop approval gate |
+| 🔜 | Planning / todo tool |
+| 💡 | আপনার প্রস্তাব — [একটি issue খুলুন](https://github.com/PujiPrastyo/build-your-own-agent/issues) |
 
 ## FAQ
 
-**কেন শুধু Claude?** একটি API ভালোভাবে শিখলে বাকিগুলোও বোঝা যায় — এগুলো সবই একই loop, field-এর নাম আলাদা। OpenAI-তে port করা একটি ভালো অনুশীলনী এবং PR হিসেবে স্বাগতম।
+**কোনো framework ব্যবহার করা হয়নি কেন?**
+Framework সিদ্ধান্তগুলো লুকিয়ে রাখে। পুরো বিষয়টাই হলো সেই সিদ্ধান্তগুলো দেখা।
 
-**কেন কোনো framework নেই?** এটাই মূল বিষয়। পরে framework ব্যবহার করুন, যখন আপনি জানবেন এটি আপনার জন্য কী করছে।
+**আমি কি production-এ এটি ব্যবহার করতে পারি?**
+Code-টি ইচ্ছাকৃতভাবে ছোট এবং পড়ার মতো। Pattern-গুলো production-এ চলে; error handling আপনার যোগ করতে হবে।
 
-**এটি কি production-এর জন্য প্রস্তুত?** না, এবং ইচ্ছাকৃতভাবেই। এটি পড়ার মতো করে তৈরি। Production-এ error handling, retry, logging আর একটি আসল sandbox লাগে। অধ্যায় 03 দেখায় কোথায় সেই সীমাগুলো।
+**কোন model ব্যবহার করা হয়েছে?**
+Claude, `anthropic` SDK-র মাধ্যমে। উদাহরণগুলো default হিসেবে একটি ছোট, সস্তা model নেয় — পুরো কোর্সের খরচ এক ডলারেরও কম।
 
-**আমি কি অনুবাদ করতে পারি?** হ্যাঁ — [issue #2](../../issues/2) দেখুন।
+**আমি কি অনুবাদে সাহায্য করতে পারি?**
+হ্যাঁ — [issue #2](https://github.com/PujiPrastyo/build-your-own-agent/issues/2) দেখুন।
 
-**আমি একটি bug পেয়েছি / আরও ভালো উপায় জানি।** দারুণ, [CONTRIBUTING.md](CONTRIBUTING.md) দেখুন।
+**এটি অন্য "build your own X" repo-গুলোর থেকে কীভাবে আলাদা?**
+প্রতি ধারণার জন্য একটি করে ফাইল, এবং প্রতিটি অধ্যায় একটি কাজ করা agent-এ শেষ হয় — কোনো টুকরোতে নয়।
+
+## অবদান
+
+[CONTRIBUTING.md](CONTRIBUTING.md) দেখুন। অনুবাদ, typo ঠিক করা আর নতুন অধ্যায়ের প্রস্তাব স্বাগতম।
 
 ## লাইসেন্স
 
-MIT। যা খুশি করুন, শুধু কিছু তৈরি করুন।
+MIT — [LICENSE](LICENSE) দেখুন।
